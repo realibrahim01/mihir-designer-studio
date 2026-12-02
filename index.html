@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihir Designer Studio</title>
+<meta name="description" content="Made-to-measure designer wear in Pune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a boutique tailor's website, warm and confident, finished like a printed lookbook
+   IDEA the studio's fitting room: a dress form wearing a kurta and stole, tape round its neck, fabric bolts beside it
+   PICTURE illustrated hero scene on a rani-pink field; small fabric swatches carry the look down the page
+   COLOUR rani pink #c8215f field, aubergine ink #2b0f22, zari gold #d9a441 thread accent, white page / deep aubergine night
+   TYPE Bodoni Moda (fashion lettering) + Jost
+   LAYOUT nav, then pink band: title in the lower-left corner over the scene, scene fills the right; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0914);--ink:light-dark(#2b0f22,#f6e9ef);--mute:light-dark(#6d4a5d,#c9a9b8);--soft:light-dark(#fbf1f4,#26101e);--line:light-dark(#f0dbe3,#3a1a2d);--pink:#c8215f;--pinkd:#a3164b;--gold:#d9a441;--aub:#2b0f22;--teal:#17877f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--aub);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:12px max(5vw,16px)}
+nav b{font:700 21px/1 "Bodoni Moda",Georgia,serif;margin-right:auto}
+nav b i{color:var(--gold);font-style:normal}
+nav a{text-decoration:none;font-size:15px;padding:6px 0;opacity:.9}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--gold)}
+.hero{background:var(--pink);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;min-height:min(78svh,640px)}
+.copy{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,5vw,64px)}
+.copy h1{font-size:clamp(44px,6.4vw,82px)}
+.copy p{font-size:19px;max-width:30ch;margin:16px 0 26px}
+.scene{align-self:stretch;position:relative;min-height:380px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px/1 Jost,sans-serif;text-decoration:none;border:2px solid #fff;color:#fff;background:none;cursor:pointer}
+.btn.fill{background:#fff;color:var(--pinkd)}
+.btn.dark{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:10px}
+.lede{color:var(--mute);max-width:60ch;margin:0 0 32px;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.item{display:flex;flex-direction:column;gap:10px}
+.sw{height:200px;border-radius:14px;position:relative;overflow:hidden}
+.sw::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 45%,rgba(0,0,0,.18))}
+.item h3{font-size:24px}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.price{font-weight:600;color:var(--pink);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.made{background:var(--soft);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.step svg{width:56px;height:56px;display:block;margin-bottom:12px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--mute)}
+.fab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.fab div{aspect-ratio:3/4;border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.fab span{background:rgba(255,255,255,.92);color:#2b0f22;font-size:14px;font-weight:600;padding:6px 10px;margin:10px;border-radius:6px}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:20px 0 0;font-size:16px}
+.info dt{color:var(--mute)}
+.info dd{margin:0;font-weight:500}
+form{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Jost,sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.out{display:none;background:var(--bg);border:1.5px dashed var(--pink);border-radius:12px;padding:16px;font-size:15px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.5 Jost,sans-serif;margin:0 0 12px}
+.err{color:var(--pinkd);font-size:14px;min-height:1em;margin:0}
+footer{background:var(--aub);color:#f6e9ef}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+footer b{font:700 28px/1 "Bodoni Moda",Georgia,serif}
+footer p{margin:6px 0 0;font-size:15px;opacity:.85}
+footer a{color:var(--gold);font-weight:600}
+@media(max-width:900px){.cols,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fab{grid-template-columns:repeat(3,minmax(0,1fr))}.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.scene{order:-1;min-height:330px}.copy{padding-top:8px}.cols,.steps{grid-template-columns:minmax(0,1fr)}.sw{height:150px}.row2{grid-template-columns:minmax(0,1fr)}nav b{width:100%}nav .wrap{column-gap:14px}nav a{font-size:14px}html{scroll-padding-top:100px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Mihir <i>Designer</i> Studio</b><a href="#collections">Collections</a><a href="#made">Made to measure</a><a href="#visit">Book a fitting</a><a id="navIg" href="https://www.instagram.com/mihir_designer_studio/">Instagram</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Mihir Designer Studio</h1>
+      <p>Designer wear, cut and stitched to your measurements in Pune.</p>
+      <div class="btns"><a class="btn fill" href="#visit">Book a fitting</a><a class="btn" href="#collections">See collections</a></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="spot" cx="62%" cy="38%" r="55%"><stop offset="0" stop-color="#e2467f"/><stop offset="1" stop-color="#c8215f"/></radialGradient>
+          <linearGradient id="silk" x1="0" x2="1"><stop offset="0" stop-color="#6a1840"/><stop offset=".55" stop-color="#4d0f2e"/><stop offset="1" stop-color="#330a1f"/></linearGradient>
+          <linearGradient id="zari" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f0c766"/><stop offset="1" stop-color="#c38a2c"/></linearGradient>
+          <pattern id="buti" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#8a1d45"/></pattern>
+          <clipPath id="kclip"><path id="kurtaPath" d="M300,140 Q320,124 362,121 L380,150 L398,121 Q440,124 460,140 Q470,175 456,212 Q446,240 440,260 Q452,330 470,420 Q380,442 290,420 Q308,330 320,260 Q314,240 304,212 Q290,175 300,140 Z"/></clipPath>
+        </defs>
+        <rect width="600" height="520" fill="url(#spot)"/>
+        <rect y="470" width="600" height="50" fill="#a3164b"/>
+        <ellipse cx="380" cy="504" rx="92" ry="11" fill="#7d1038" opacity=".7"/>
+        <ellipse cx="160" cy="492" rx="110" ry="10" fill="#7d1038" opacity=".7"/>
+        <g>
+          <rect x="70" y="438" width="180" height="50" rx="25" fill="url(#zari)"/>
+          <circle cx="95" cy="463" r="25" fill="#f3d58a"/><circle cx="95" cy="463" r="15" fill="none" stroke="#c38a2c" stroke-width="2"/><circle cx="95" cy="463" r="6" fill="#c38a2c"/>
+          <rect x="88" y="390" width="168" height="50" rx="25" fill="#17877f"/>
+          <rect x="88" y="390" width="168" height="18" rx="9" fill="#26a297" opacity=".7"/>
+          <circle cx="113" cy="415" r="25" fill="#3fb5a9"/><circle cx="113" cy="415" r="15" fill="none" stroke="#0f6560" stroke-width="2"/><circle cx="113" cy="415" r="6" fill="#0f6560"/>
+          <rect x="104" y="342" width="152" height="50" rx="25" fill="#f8eef2"/>
+          <rect x="104" y="342" width="152" height="50" rx="25" fill="url(#buti)"/>
+          <circle cx="129" cy="367" r="25" fill="#fff"/><circle cx="129" cy="367" r="15" fill="none" stroke="#d9b3c2" stroke-width="2"/><circle cx="129" cy="367" r="6" fill="#d9b3c2"/>
+        </g>
+        <g>
+          <rect x="376" y="410" width="9" height="86" fill="#2b0f22"/>
+          <path d="M380,494 L330,508 M380,494 L430,508 M380,494 L380,510" stroke="#2b0f22" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="380" cy="93" rx="17" ry="6" fill="#d9c7bf"/>
+          <rect x="365" y="93" width="30" height="30" fill="#efe3dd"/>
+          <use href="#kurtaPath" fill="url(#silk)"/>
+          <g clip-path="url(#kclip)">
+            <rect x="420" y="100" width="80" height="360" fill="#1d0613" opacity=".35"/>
+            <rect x="300" y="100" width="26" height="360" fill="#fff" opacity=".07"/>
+            <path d="M290,410 Q380,428 472,410 L472,440 L290,440Z" fill="#d9a441"/>
+            <path d="M290,402 Q380,420 472,402" stroke="#f0c766" stroke-width="2" fill="none"/>
+          </g>
+          <path d="M362,121 Q380,132 398,121 L398,113 Q380,123 362,113 Z" fill="#3a0c25"/>
+          <path d="M380,150 L380,262" stroke="#d9a441" stroke-width="3"/>
+          <g fill="#f0c766"><circle cx="380" cy="168" r="3.4"/><circle cx="380" cy="192" r="3.4"/><circle cx="380" cy="216" r="3.4"/><circle cx="380" cy="240" r="3.4"/></g>
+          <path d="M300,140 Q326,126 348,132 Q412,226 462,322 L436,340 Q382,250 300,140 Z" fill="url(#zari)"/>
+          <path d="M312,140 Q388,238 448,330" stroke="#a8711f" stroke-width="1.6" stroke-dasharray="2 7" fill="none"/>
+          <path d="M300,140 Q284,220 292,330 L314,322 Q306,230 322,150 Z" fill="#c9932f"/>
+          <path d="M338,238 Q328,172 352,128 Q380,106 408,128 Q434,172 424,258" stroke="#f4d34e" stroke-width="10" fill="none" stroke-linecap="butt"/>
+          <path d="M338,238 Q328,172 352,128 Q380,106 408,128 Q434,172 424,258" stroke="#7a5e0c" stroke-width="10" fill="none" stroke-dasharray="1.2 6"/>
+          <rect x="331" y="236" width="14" height="10" rx="2" fill="#9b9b9b"/>
+          <rect x="417" y="256" width="14" height="10" rx="2" fill="#9b9b9b"/>
+        </g>
+        <g transform="translate(500 300) rotate(-12)">
+          <rect x="-16" y="-6" width="32" height="44" rx="4" fill="#f8eef2"/>
+          <rect x="-12" y="0" width="24" height="32" fill="#17877f"/>
+          <path d="M-12,4 H12 M-12,10 H12 M-12,16 H12 M-12,22 H12 M-12,28 H12" stroke="#0f6560" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="collections"><div class="wrap">
+  <h2>Collections</h2>
+  <p class="lede">Every piece is made for one person. Start from a collection, then change the cut, fabric and details with Mihir.</p>
+  <div class="cols" id="cols"></div>
+  <p class="note" id="sampleNote">Demo website: collections, prices, timings and contact details are samples until Mihir confirms the real ones.</p>
+</div></section>
+
+<section class="band made" id="made"><div class="wrap">
+  <h2>Made to measure, in four steps</h2>
+  <p class="lede">Most outfits are ready in about two weeks. Wedding wear takes three to four, so book early in the season.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fabrics we work with</h2>
+  <p class="lede">Bring your own fabric, or choose from the studio's swatch books.</p>
+  <div class="fab" id="fab"></div>
+</div></section>
+
+<section class="band visit made" id="visit"><div class="wrap">
+  <div class="info">
+    <h2>Book a fitting</h2>
+    <p class="lede">Tell Mihir what the occasion is and when you need it. He'll reply on WhatsApp with a time to come in.</p>
+    <dl id="facts"></dl>
+    <div class="btns" style="margin-top:24px"><a class="btn dark" id="igBtn" href="https://www.instagram.com/mihir_designer_studio/">See recent work on Instagram</a></div>
+  </div>
+  <form id="book" novalidate>
+    <div class="row2">
+      <label for="fName">Your name<input id="fName" autocomplete="name" required></label>
+      <label for="fPhone">Phone<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    </div>
+    <div class="row2">
+      <label for="fOcc">Occasion<select id="fOcc"><option>Wedding</option><option>Festival</option><option>Reception or sangeet</option><option>Party</option><option>Office wear</option><option>Something else</option></select></label>
+      <label for="fDate">Need it by<input id="fDate" type="date"></label>
+    </div>
+    <label for="fNote">What do you have in mind?<textarea id="fNote" placeholder="A wine-coloured bandhgala for my brother's wedding"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn dark" type="submit">Prepare my WhatsApp message</button>
+    <div class="out" id="out" aria-live="polite"><pre id="msg"></pre><div class="btns"><a class="btn dark" id="wa" href="#">Open WhatsApp</a><button class="btn dark" type="button" id="copy">Copy message</button></div></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Mihir Designer Studio</b><p>Made-to-measure designer wear · Pune</p></div>
+  <div><p>Instagram: <a id="ftIg" href="https://www.instagram.com/mihir_designer_studio/">@mihir_designer_studio</a></p><p id="ftPhone"></p><p>Website demo by Ibrahim Shaikh</p></div>
+</div></footer>
+
+<script>
+{
+/* Swap these for Mihir's real details before sharing the site. */
+const CONFIG={
+  phone:'+91 90000 00000',
+  whatsapp:'919000000000',
+  area:'Pune',
+  hours:'Mon to Sat, 11 am to 8 pm',
+  instagram:'mihir_designer_studio'
+};
+const C=[
+  {n:'Festive kurtas',d:'Silk and cotton-silk kurtas with hand-finished plackets, cut to your measurements.',p:'from ₹2,800',bg:'linear-gradient(135deg,#7a1a46,#4d0f2e)',pat:'radial-gradient(#d9a441 1.4px,transparent 1.6px) 0 0/16px 16px'},
+  {n:'Nehru jackets and bandhgalas',d:'Structured jackets in jacquard, linen and velvet, with a lining you pick.',p:'from ₹3,500',bg:'linear-gradient(135deg,#17877f,#0d5a55)',pat:'repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,transparent 6px 14px)'},
+  {n:'Wedding wear',d:'Sherwanis and lehengas with embroidery planned around your functions.',p:'from ₹14,000',bg:'linear-gradient(135deg,#e0a63c,#b67b22)',pat:'radial-gradient(circle at 50% 50%,#8a1d45 2px,transparent 2.5px) 0 0/22px 22px'},
+  {n:'Indo-western sets',d:'Asymmetric kurtas, draped jackets and modern sets for sangeet and receptions.',p:'from ₹6,500',bg:'linear-gradient(135deg,#2b0f22,#5a1336)',pat:'repeating-linear-gradient(90deg,rgba(217,164,65,.35) 0 2px,transparent 2px 18px)'}
+];
+const S=[
+  {t:'Talk it through',d:'Share the occasion, a reference photo and your budget. Fifteen minutes, no charge.',i:'<circle cx="28" cy="24" r="16" fill="#f8d6e3"/><path d="M16 36 L12 48 L26 39" fill="#f8d6e3"/><circle cx="21" cy="24" r="2.5" fill="#c8215f"/><circle cx="28" cy="24" r="2.5" fill="#c8215f"/><circle cx="35" cy="24" r="2.5" fill="#c8215f"/>'},
+  {t:'Get measured',d:'Over twenty measurements taken at the studio, written into your own pattern card.',i:'<path d="M8 40 Q8 14 28 12 Q48 14 48 34" stroke="#f4d34e" stroke-width="9" fill="none"/><path d="M8 40 Q8 14 28 12 Q48 14 48 34" stroke="#7a5e0c" stroke-width="9" fill="none" stroke-dasharray="1.2 5"/>'},
+  {t:'Pick fabric and details',d:'Choose fabric, lining, buttons and embroidery from swatch books, or bring your own.',i:'<rect x="8" y="14" width="22" height="30" rx="3" fill="#17877f"/><rect x="18" y="10" width="22" height="30" rx="3" fill="#d9a441"/><rect x="28" y="16" width="22" height="30" rx="3" fill="#c8215f"/>'},
+  {t:'Trial, then finish',d:'One trial fitting, final alterations, and it is yours. About two weeks for most pieces.',i:'<path d="M18 10 L28 16 L38 10 L48 18 L42 26 L40 48 L16 48 L14 26 L8 18 Z" fill="#5a1336"/><path d="M28 16 V46" stroke="#d9a441" stroke-width="2"/>'}
+];
+const F=[
+  ['Raw silk','linear-gradient(160deg,#b8325f,#7a1a46)','repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px)'],
+  ['Linen','linear-gradient(160deg,#e8dccb,#cdbb9f)','repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px)'],
+  ['Velvet','radial-gradient(circle at 30% 20%,#3d8f87,#0d4a46)','none'],
+  ['Jacquard','linear-gradient(160deg,#d9a441,#a8711f)','radial-gradient(circle,#7a1a46 2px,transparent 2.5px) 0 0/18px 18px'],
+  ['Chanderi','linear-gradient(160deg,#f6dbe6,#e6b3c7)','radial-gradient(circle,#d9a441 1.5px,transparent 2px) 0 0/20px 20px'],
+  ['Cotton','linear-gradient(160deg,#ffffff,#eae5e2)','repeating-linear-gradient(45deg,rgba(200,33,95,.12) 0 3px,transparent 3px 12px)']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cols').innerHTML=C.map(c=>`<article class="item"><div class="sw" style="background:${c.pat},${c.bg}"></div><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><span class="price">${esc(c.p)}</span></article>`).join('');
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step"><svg viewBox="0 0 56 56">${s.i}</svg><h3>${i+1}. ${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('');
+document.getElementById('fab').innerHTML=F.map(f=>`<div style="background:${f[2]==='none'?'':f[2]+','}${f[1]}"><span>${esc(f[0])}</span></div>`).join('');
+const ig='https://www.instagram.com/'+encodeURIComponent(CONFIG.instagram)+'/';
+for(const id of ['navIg','igBtn','ftIg'])document.getElementById(id).href=ig;
+document.getElementById('ftIg').textContent='@'+CONFIG.instagram;
+document.getElementById('ftPhone').textContent='Phone and WhatsApp: '+CONFIG.phone;
+document.getElementById('facts').innerHTML=[['Where',CONFIG.area],['Hours',CONFIG.hours],['Phone',CONFIG.phone],['Instagram','@'+CONFIG.instagram]].map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
+const form=document.getElementById('book'),out=document.getElementById('out'),msgEl=document.getElementById('msg'),err=document.getElementById('err');
+let draft='';
+try{const saved=JSON.parse(localStorage.getItem('mds-draft')||'{}');for(const k of Object.keys(saved)){const el=document.getElementById(k);if(el)el.value=saved[k]}}catch(e){}
+form.addEventListener('input',()=>{try{const d={};for(const id of ['fName','fPhone','fOcc','fDate','fNote'])d[id]=document.getElementById(id).value;localStorage.setItem('mds-draft',JSON.stringify(d))}catch(e){}});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('fName')||!v('fPhone')){err.textContent='Please add your name and phone number so Mihir can reply.';return}
+  err.textContent='';
+  const when=v('fDate')?new Date(v('fDate')+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'flexible';
+  draft=`Hi Mihir, I'd like to book a fitting.\nName: ${v('fName')}\nPhone: ${v('fPhone')}\nOccasion: ${v('fOcc')}\nNeed it by: ${when}`+(v('fNote')?`\nIdea: ${v('fNote')}`:'');
+  msgEl.textContent=draft;
+  document.getElementById('wa').href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(draft);
+  out.classList.add('on');
+});
+document.getElementById('copy').addEventListener('click',async ev=>{
+  const b=ev.currentTarget;
+  try{await navigator.clipboard.writeText(draft);b.textContent='Copied'}catch(e){b.textContent='Select the text above to copy'}
+  setTimeout(()=>{b.textContent='Copy message'},2000);
+});
+}
+</script>
+</body>
+</html>
